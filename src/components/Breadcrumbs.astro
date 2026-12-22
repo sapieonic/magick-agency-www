@@ -20,24 +20,32 @@ const { items } = Astro.props
   .crumbs ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 0 8px;
     list-style: none;
-    color: var(--muted);
-    font-size: 14px;
+    color: var(--text-2);
+    font-size: 17px;
   }
 
-  .crumbs li + li::before {
+  .crumbs li:not(:last-child)::after {
     content: '/';
-    margin-right: 6px;
-    color: var(--line-strong);
+    margin-left: 8px;
+  }
+
+  .crumbs a {
+    display: inline-block;
+    padding-block: 8px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .crumbs a:hover {
-    color: var(--accent-ink);
+    text-decoration-thickness: 2px;
   }
 
   .crumbs [aria-current] {
-    color: var(--ink-2);
-    font-weight: 500;
+    display: inline-block;
+    padding-block: 8px;
+    color: var(--text);
+    font-weight: 600;
   }
 </style>

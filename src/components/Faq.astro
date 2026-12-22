@@ -5,32 +5,29 @@ import { CONTACT, CONTACT_LINKS } from '@/data/site'
 interface Props {
   faqs: readonly { q: string; a: string }[]
   title?: string
-  /** Section number on the home page, e.g. "09". */
-  index?: string
-  soft?: boolean
 }
 
-const { faqs, title = 'Questions, answered', index, soft = false } = Astro.props
+const { faqs, title = 'Questions, answered' } = Astro.props
 ---
 
-<section class:list={['section', 'section--rule', { 'section--soft': soft }]} id="faq" aria-labelledby="faq-title">
+<section class="section on-lilac" id="faq" aria-labelledby="faq-title">
   <div class="container split">
-    <SectionHead id="faq-title" index={index} label="FAQ" layout="stack">
+    <SectionHead id="faq-title" layout="stack">
       {title}
       <Fragment slot="lead">
         Still curious? Write to{' '}
-        <a class="text-link" href={`mailto:${CONTACT.salesEmail}`} data-track-email="faq">
+        <a class="text-link email" href={`mailto:${CONTACT.salesEmail}`} data-track-email="faq">
           {CONTACT.salesEmail}
         </a>{' '}
         or{' '}
         <a class="text-link" href={CONTACT_LINKS.demo}>
           book a demo
         </a>
-        .
+        {'.'}
       </Fragment>
     </SectionHead>
 
-    <div class="faqs" data-reveal>
+    <div class="faqs">
       {faqs.map((f, i) => (
         <details class="faq" open={i === 0}>
           <summary>
@@ -47,12 +44,16 @@ const { faqs, title = 'Questions, answered', index, soft = false } = Astro.props
 </section>
 
 <style>
-  .faqs {
-    border-top: 1px solid var(--ink);
+  .email {
+    white-space: nowrap;
   }
 
   .faq {
-    border-bottom: 1px solid var(--line-strong);
+    border-top: 2px solid var(--line);
+  }
+
+  .faq:last-child {
+    border-bottom: 2px solid var(--line);
   }
 
   summary {
@@ -60,7 +61,7 @@ const { faqs, title = 'Questions, answered', index, soft = false } = Astro.props
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 22px 0;
+    padding: 20px 0 16px;
     cursor: pointer;
     list-style: none;
   }
@@ -70,35 +71,32 @@ const { faqs, title = 'Questions, answered', index, soft = false } = Astro.props
   }
 
   summary h3 {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
-    transition: color 0.2s;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
   }
 
   summary:hover h3 {
-    color: var(--accent-ink);
+    color: var(--violet-ink);
   }
 
   .faq-plus {
     position: relative;
     flex-shrink: 0;
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
   }
 
   .faq-plus::before,
   .faq-plus::after {
     content: '';
     position: absolute;
-    top: 50%;
+    top: 8px;
     left: 0;
-    width: 14px;
-    height: 1.5px;
-    background: var(--ink);
-    transition: transform 0.3s var(--ease);
+    width: 18px;
+    height: 3px;
+    background: var(--violet);
+    transition: transform 0.22s var(--ease);
   }
 
   .faq-plus::after {
@@ -111,9 +109,7 @@ const { faqs, title = 'Questions, answered', index, soft = false } = Astro.props
 
   .faq-answer {
     max-width: 62ch;
-    padding: 0 0 24px;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.65;
+    padding-bottom: 28px;
+    color: var(--text-2);
   }
 </style>

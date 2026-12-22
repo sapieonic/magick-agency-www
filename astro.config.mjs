@@ -14,6 +14,8 @@ export default defineConfig({
   },
   vite: {
     build: {
+      // Fonts stay files: Vite would inline the small "hello" ones and make the CSS heavier than its budget.
+      assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
       cssTarget: ['chrome109', 'edge109', 'firefox115', 'safari15.4', 'ios15.4'],
     },
   },

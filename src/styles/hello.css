@@ -1,0 +1,52 @@
+/* The word "hello" in five Indian scripts, 2 to 4 KB each. Imported only by the pages that show it
+   (home, 404), which also preload the largest word's font. The files hold weight 800 only, but the
+   ranges must match the Latin face in global.css, or bold Latin text falls back to a system font. */
+@font-face {
+  font-family: 'Anek';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 88% 100%;
+  src: url('@/assets/fonts/anek-devanagari-hello.woff2') format('woff2');
+  unicode-range: U+0900-097F;
+}
+
+@font-face {
+  font-family: 'Anek';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 88% 100%;
+  src: url('@/assets/fonts/anek-bangla-hello.woff2') format('woff2');
+  unicode-range: U+0980-09FF;
+}
+
+@font-face {
+  font-family: 'Anek';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 88% 100%;
+  src: url('@/assets/fonts/anek-tamil-hello.woff2') format('woff2');
+  unicode-range: U+0B80-0BFF;
+}
+
+@font-face {
+  font-family: 'Anek';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 88% 100%;
+  src: url('@/assets/fonts/anek-telugu-hello.woff2') format('woff2');
+  unicode-range: U+0C00-0C7F;
+}
+
+@font-face {
+  font-family: 'Anek';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  font-stretch: 88% 100%;
+  src: url('@/assets/fonts/anek-kannada-hello.woff2') format('woff2');
+  unicode-range: U+0C80-0CFF;
+}

@@ -9,7 +9,6 @@
  * Check with the product team before adding a capability.
  */
 import { ORIGIN } from './origin.mjs'
-import { pad2 } from '@/lib/format'
 
 export const SITE = {
   name: 'Magick Agency',
@@ -28,9 +27,9 @@ export const SITE = {
   locale: 'en_IN',
   country: 'IN',
   /** Bump when marketing content changes — feeds dateModified and the sitemap. */
-  lastUpdated: '2026-11-13',
+  lastUpdated: '2026-12-22',
   /** Bump when only the home page's content changes, so other pages keep their sitemap date. */
-  homeUpdated: '2026-11-13',
+  homeUpdated: '2026-12-22',
   /** Date the Privacy Policy and Terms were last revised. */
   legalUpdated: '2026-11-13',
   /** Analytics stay off until both are set (see Base.astro). */
@@ -95,23 +94,6 @@ export const CONTACT_LINKS = {
   sales: '/#talk-to-sales',
 } as const
 
-/** Numbered home-page sections, in page order (src/pages/index.astro). Their labels read "01 / …". */
-export const HOME_SECTIONS = [
-  'product',
-  'features',
-  'ai',
-  'mobile',
-  'how-it-works',
-  'comparison',
-  'use-cases',
-  'security',
-  'faq',
-  'contact',
-] as const
-
-/** "01" for the first numbered home section, and so on. */
-export const homeIndex = (id: (typeof HOME_SECTIONS)[number]) => pad2(HOME_SECTIONS.indexOf(id) + 1)
-
 export const NAV = [
   { label: 'Product', href: '/#product' },
   { label: 'AI insights', href: '/#ai' },
@@ -121,7 +103,59 @@ export const NAV = [
   { label: 'FAQ', href: '/#faq' },
 ] as const
 
-/** Hero strip — product facts, not vanity numbers. */
+/** The first screen. `headline` is the home page's <h1>. */
+export const HERO = {
+  headline: 'Ready before they say hello.',
+  lead: 'Magick Agency is the power dialer for call centres, BPOs and collection agencies. It dials for your agents and puts the customer’s details on screen first.',
+} as const
+
+/**
+ * "Hello" in six Indian languages, set large on the home page. Decorative: the words are hidden from
+ * assistive tech and never carry a fact. Each script's font file holds only these letters, so change
+ * scripts/build-fonts.sh with them.
+ */
+export const HELLOS = {
+  hi: 'हैलो',
+  bn: 'হ্যালো',
+  te: 'హలో',
+  ta: 'ஹலோ',
+  kn: 'ಹಲೋ',
+  mr: 'हॅलो',
+} as const
+
+/** The customer card in the hero: what an agent sees as a call connects. Invented, and labelled as an example. */
+export const SAMPLE_CUSTOMER = {
+  name: 'Sanjay Joshi, Pune',
+  caption: 'Example of what an agent sees before the customer speaks',
+  details: [
+    ['EMI due', '₹14,250'],
+    ['Prefers', 'Marathi'],
+    ['Last time', 'Asked for a callback'],
+  ],
+} as const
+
+export const ONE_CALL_TITLE = 'One call, from ring to report'
+
+/** One call in three parts, right after the hero. `word` is the display word on each panel. */
+export const CALL_STAGES = [
+  {
+    title: 'Before hello',
+    word: 'Who',
+    detail: 'Name, amount due, language and the last outcome are already on screen.',
+  },
+  {
+    title: 'During the call',
+    word: 'Talk',
+    detail: 'From a desk or the mobile app. The dialer places the calls.',
+  },
+  {
+    title: 'After goodbye',
+    word: 'Next',
+    detail: 'Outcome and callback saved, call analysed by AI, next number dialled.',
+  },
+] as const
+
+/** Product facts, not vanity numbers. */
 export const STATS = [
   { value: '250 ms', label: 'Between pacing checks' },
   { value: '3%', label: 'Default abandon ceiling' },
@@ -186,14 +220,14 @@ export type ScreenshotKey = keyof typeof SCREENSHOTS
 /** The console's main screens, shown as tabs in the product section. Ids match SCREENSHOTS. */
 export const CONSOLE_SCREENS = [
   {
-    id: 'overview',
-    label: 'Campaign overview',
-    text: 'Reach, dials, connect rate, successes, overdue callbacks and abandonment for each campaign, with what needs a supervisor first.',
-  },
-  {
     id: 'station',
     label: 'Agent station',
     text: 'The customer’s details are on screen before they say hello. Outcome, notes, callback and DNC in one place, and the next call follows wrap-up.',
+  },
+  {
+    id: 'overview',
+    label: 'Campaign overview',
+    text: 'Reach, dials, connect rate, successes, overdue callbacks and abandonment for each campaign, with what needs a supervisor first.',
   },
   {
     id: 'analytics',
@@ -207,9 +241,15 @@ export const CONSOLE_SCREENS = [
   },
 ] as const satisfies readonly { id: ScreenshotKey; label: string; text: string }[]
 
-/** One line of platform facts for use-case pages. */
-export const PLATFORM_SPECS =
-  'Power dialling for every free agent · DNC and calling-hour checks on every dial · AI analysis of every call · PDF and Excel reports by email · browser and mobile agents · hosted in India.'
+/** Platform facts for use-case pages. */
+export const PLATFORM_SPECS = [
+  'Power dialling for every free agent',
+  'DNC and calling-hour checks on every dial',
+  'AI analysis of every call',
+  'PDF and Excel reports by email',
+  'Browser and mobile agents',
+  'Hosted in India',
+] as const
 
 /** Short, scannable facts — rendered on the page and quoted in llms.txt. */
 export const KEY_FACTS = [

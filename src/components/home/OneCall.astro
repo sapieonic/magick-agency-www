@@ -1,0 +1,85 @@
+---
+import SectionHead from '@/components/SectionHead.astro'
+import { CALL_STAGES, ONE_CALL_TITLE } from '@/data/site'
+---
+
+<section class="section" id="one-call" aria-labelledby="one-call-title">
+  <div class="container">
+    <SectionHead id="one-call-title">{ONE_CALL_TITLE}</SectionHead>
+    <ol class="stages">
+      {CALL_STAGES.map((s, i) => (
+        <li class:list={['panel', ['on-ink', 'on-sun', 'on-lilac'][i]]} data-reveal style={`--delay:${i * 60}ms`}>
+          <h3>{s.title}</h3>
+          <span class="word" aria-hidden="true">
+            {s.word}
+          </span>
+          <p>{s.detail}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="note">The customer above is an example.</p>
+  </div>
+</section>
+
+<style>
+  .stages {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    padding: 28px 28px 32px;
+  }
+
+  h3 {
+    font-size: clamp(28px, 2.4vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .word {
+    margin-top: 20px;
+    font-size: clamp(88px, 8.4vw, 118px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .on-ink .word {
+    color: var(--sun);
+  }
+
+  .on-lilac .word {
+    color: var(--violet);
+  }
+
+  li p {
+    max-width: 32ch;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .note {
+    margin-top: 20px;
+    color: var(--text-2);
+    font-size: 17px;
+  }
+
+  @media (min-width: 860px) {
+    .stages {
+      grid-template-columns: 4.4fr 3.8fr 3.8fr;
+      gap: 24px;
+    }
+
+    li {
+      min-height: 400px;
+      padding: 32px 32px 36px;
+    }
+  }
+</style>

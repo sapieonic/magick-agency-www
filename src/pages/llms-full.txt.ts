@@ -5,6 +5,7 @@
 import type { APIRoute } from 'astro'
 import {
   AI_ANALYSIS,
+  CALL_STAGES,
   COMPARISON,
   CONSOLE_SCREENS,
   CONTACT,
@@ -16,6 +17,7 @@ import {
   KEY_FACTS,
   LINKS,
   MOBILE,
+  ONE_CALL_TITLE,
   PARENT,
   SITE,
   STATS,
@@ -52,6 +54,10 @@ ${SITE.description}
 ## Key facts
 
 ${bullets(KEY_FACTS)}
+
+## ${ONE_CALL_TITLE}
+
+${bullets(CALL_STAGES.map((c) => [c.title, c.detail]))}
 
 ## In numbers
 

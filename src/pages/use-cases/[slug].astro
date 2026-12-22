@@ -18,6 +18,8 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const { useCase } = Astro.props
 const path = useCasePath(useCase.slug)
+/** The title mid-sentence: "collections & EMI reminders", with acronyms left alone. */
+const titleInline = useCase.title.replace(/\b[A-Z][a-z]+/g, (word) => word.toLowerCase())
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Use cases', path: '/use-cases' },
@@ -32,7 +34,7 @@ const jsonLd = graph(
   {
     '@type': 'Service',
     '@id': `${absUrl(path)}#service`,
-    name: `Power dialer for ${useCase.title.toLowerCase()}`,
+    name: `Power dialer for ${titleInline}`,
     serviceType: useCase.title,
     description: useCase.intro,
     provider: { '@id': ORG_ID },
@@ -45,12 +47,11 @@ const jsonLd = graph(
 
 <Base title={useCase.seoTitle} description={useCase.seoDescription} path={path} jsonLd={jsonLd}>
   <article>
-    <header class="uc-hero">
+    <header class="uc-hero on-sun">
       <div class="container">
         <Breadcrumbs items={crumbs} />
         <div class="uc-hero-grid">
           <div>
-            <p class="label">Use case / {useCase.title}</p>
             <h1>{useCase.headline}</h1>
             <p class="lead">{useCase.intro}</p>
             <div class="uc-ctas">
@@ -60,10 +61,10 @@ const jsonLd = graph(
                 data-track-cta={`use_case_${useCase.slug}`}
                 data-cta-label="Book a demo"
               >
-                Book a demo <Icon name="arrow-right" size={18} class="icon-shift" />
-              </a>
-              <a href="/#product" class="btn btn-ghost">
-                <Icon name="play" size={16} /> See the product
+                Book a demo
+              </a>{' '}
+              <a href="/#product" class="btn">
+                See the product
               </a>
             </div>
             <p class="uc-aria">
@@ -71,14 +72,13 @@ const jsonLd = graph(
               <a href={`mailto:${CONTACT.salesEmail}`} data-track-email={`use_case_${useCase.slug}`}>
                 {CONTACT.salesEmail}
               </a>
-              .
+              {'.'}
             </p>
           </div>
-          <ul class="uc-stats" aria-label="Magick Agency in numbers">
+          <ul class="uc-stats panel on-ink" aria-label="Magick Agency in numbers">
             {STATS.map((s) => (
               <li>
-                <strong>{s.value}</strong>
-                <span class="label-sm">{s.label}</span>
+                <strong>{s.value}</strong> <span>{s.label}</span>
               </li>
             ))}
           </ul>
@@ -86,13 +86,13 @@ const jsonLd = graph(
       </div>
     </header>
 
-    <section class="section section--soft" aria-labelledby="does-title">
+    <section class="section" aria-labelledby="does-title">
       <div class="container uc-two">
-        <div data-reveal>
-          <SectionHead id="does-title" label="How Magick Agency helps" layout="stack" reveal={false}>
+        <div>
+          <SectionHead id="does-title" layout="stack">
             Your agents talk. The rest is handled.
           </SectionHead>
-          <ul class="checks rule-list">
+          <ul class="checks">
             {useCase.helps.map((item) => (
               <li>
                 <Icon name="check" size={18} strokeWidth={2.5} />
@@ -102,179 +102,156 @@ const jsonLd = graph(
           </ul>
         </div>
 
-        <div class="uc-side" data-reveal style="--delay:120ms">
-          <div class="card side-card">
-            <h3 class="label-sm">Popular with</h3>
-            <ul class="tags">
-              {useCase.industries.map((i) => (
-                <li>{i}</li>
-              ))}
-            </ul>
-          </div>
-          <div class="card side-card">
-            <h3 class="label-sm">Under the hood</h3>
-            <p>{PLATFORM_SPECS}</p>
-          </div>
+        <div class="uc-side panel on-lilac">
+          <h3 class="title">Popular with</h3>
+          <ul>
+            {useCase.industries.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+          <h3 class="title">Under the hood</h3>
+          <ul>
+            {PLATFORM_SPECS.map((spec) => (
+              <li>{spec}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="flow-title">
+    <section class="section on-ink" aria-labelledby="flow-title">
       <div class="container">
-        <SectionHead id="flow-title" label="How it works">
-          Four steps, from list to learning
-        </SectionHead>
+        <SectionHead id="flow-title">How it works, in four steps</SectionHead>
         <Steps steps={useCase.flow} />
       </div>
     </section>
   </article>
 
-  <Faq faqs={useCase.faqs} title={`${useCase.title}: common questions`} soft />
-  <UseCases exclude={useCase.slug} label="More use cases">
-    Other ways teams use Magick Agency
-  </UseCases>
-  <Cta title={`See Magick Agency run ${useCase.title.toLowerCase()}`} location={`use_case_${useCase.slug}_footer`} />
+  <Faq faqs={useCase.faqs} title={`${useCase.title}: common questions`} />
+  <UseCases exclude={useCase.slug}>Other ways teams use Magick Agency</UseCases>
+  <Cta title={`See Magick Agency run ${titleInline}`} location={`use_case_${useCase.slug}_footer`} />
 </Base>
 
 <style>
   .uc-hero {
-    padding: 28px 0 clamp(56px, 8vw, 96px);
-    border-bottom: 1px solid var(--line);
+    padding: 12px 0 clamp(48px, 6vw, 80px);
   }
 
   .uc-hero-grid {
     display: grid;
-    gap: 40px;
+    gap: 40px 64px;
     align-items: end;
-    margin-top: clamp(32px, 5vw, 56px);
+    margin-top: clamp(28px, 4vw, 56px);
   }
 
   .uc-hero h1 {
-    max-width: 18ch;
-    font-size: clamp(36px, 5.4vw, 64px);
-    line-height: 1;
-    letter-spacing: -0.04em;
+    max-width: 17ch;
+    font-size: clamp(42px, 5.4vw, 78px);
+    font-stretch: 88%;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
 
   .uc-hero .lead {
-    max-width: 640px;
+    margin-top: 24px;
   }
 
   .uc-ctas {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 32px;
+    margin-top: 28px;
   }
 
   .uc-aria {
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 15px;
+    margin-top: 20px;
   }
 
   .uc-aria a {
-    color: var(--accent-ink);
-    font-weight: 600;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
     white-space: nowrap;
   }
 
   .uc-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
+    padding: 12px clamp(24px, 2.6vw, 36px);
     list-style: none;
   }
 
   .uc-stats li {
-    display: grid;
-    gap: 6px;
-    padding: 22px;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--surface);
+    padding: 20px 0 16px;
+    line-height: 1.3;
+  }
+
+  .uc-stats li + li {
+    border-top: 2px solid var(--line);
   }
 
   .uc-stats strong {
-    font-family: var(--font-display);
-    font-size: clamp(26px, 3.2vw, 36px);
-    font-weight: 600;
+    display: block;
+    color: var(--sun);
+    font-size: clamp(32px, 3.4vw, 46px);
+    font-stretch: 88%;
+    font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
   }
 
   .uc-two {
     display: grid;
-    gap: 40px;
+    gap: 40px 64px;
+    align-items: start;
   }
 
   .uc-two :global(.section-head) {
-    margin-bottom: 0;
+    margin-bottom: 36px;
   }
 
   .checks {
-    margin-top: 32px;
+    list-style: none;
   }
 
   .checks li {
     display: flex;
-    gap: 14px;
-    padding: 14px 0;
-    color: var(--ink);
-    font-size: 16.5px;
+    gap: 16px;
+    padding: 16px 0 16px;
+    border-top: 2px solid var(--line);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.32;
   }
 
   .checks :global(svg) {
     flex-shrink: 0;
     margin-top: 4px;
-    color: var(--accent);
+    color: var(--violet);
   }
 
   .uc-side {
+    padding: 32px 32px 32px;
+  }
+
+  .uc-side ul {
     display: grid;
-    gap: 14px;
-    align-content: start;
-  }
-
-  .side-card {
-    padding: 22px 24px;
-  }
-
-  .side-card h3 {
-    margin-bottom: 12px;
-  }
-
-  .side-card p {
-    color: var(--ink-2);
-    font-size: 15.5px;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
+    margin-top: 12px;
     list-style: none;
   }
 
-  .tags li {
-    padding: 5px 10px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 500;
+  .uc-side ul + h3 {
+    margin-top: 32px;
   }
 
   @media (min-width: 1000px) {
     .uc-hero-grid {
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     }
 
     .uc-two {
-      grid-template-columns: 1.3fr 1fr;
-      gap: 64px;
+      grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr);
     }
   }
 </style>
