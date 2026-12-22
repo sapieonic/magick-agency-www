@@ -1,49 +1,33 @@
 ---
 /**
- * A product screenshot in a browser or phone frame.
+ * A product screenshot, on its own with rounded corners (no drawn browser or phone around it).
  *
  * If SCREENSHOTS[shot].src is set, the real image is shown. Otherwise the slot (an HTML mock-up of
- * the same screen) is rendered, hidden from assistive tech, with the screenshot's alt text read out
- * instead. Either way the screen takes the slot's width/height ratio, so a mock-up and the real
- * screenshot that replaces it fill the same box.
+ * the same screen) is rendered with a caption saying so. The mock-up is hidden from assistive tech and
+ * the screenshot's alt text is read out instead. The screen takes the slot's width/height ratio, so a
+ * mock-up and the real screenshot that replaces it fill the same box (on phones a mock-up runs taller).
  *
  * Callers size and place the frame through `class` with a :global() rule.
  */
 import '@/styles/mock.css'
-import { LINKS, SCREENSHOTS, type ScreenshotKey } from '@/data/site'
+import { SCREENSHOTS, type ScreenshotKey } from '@/data/site'
 
 interface Props {
   shot: ScreenshotKey
   frame?: 'browser' | 'phone'
   class?: string
-  eager?: boolean
-  /** The page's largest image: load it first. */
-  priority?: boolean
-  /** The image's display width, for `sizes`, when the frame's default doesn't fit. */
-  sizes?: string
 }
 
-const { shot, frame = 'browser', class: className, eager = false, priority = false, sizes: sizesProp } = Astro.props
+const { shot, frame = 'browser', class: className } = Astro.props
 const s = SCREENSHOTS[shot]
 const src: string | null = s.src
 // Each screenshot has a half-width copy next to it (see SCREENSHOTS in site.ts).
 const half = s.width / 2
 const srcset = src ? `${src.replace(/\.webp$/, `-${half}.webp`)} ${half}w, ${src} ${s.width}w` : undefined
-const sizes = sizesProp ?? (frame === 'phone' ? '(min-width: 1000px) 272px, 47vw' : '(min-width: 1100px) 1000px, 100vw')
+const sizes = frame === 'phone' ? '(min-width: 1000px) 272px, 47vw' : '(min-width: 1360px) 1280px, 100vw'
 ---
 
-<figure class:list={['screen', `screen--${frame}`, className]}>
-  {frame === 'browser' && (
-    <div class="screen-bar" aria-hidden="true">
-      <span class="screen-dots">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span class="screen-url">{new URL(LINKS.app).host}</span>
-    </div>
-  )}
-  {frame === 'phone' && <span class="screen-notch" aria-hidden="true" />}
+<figure class:list={['screen', `screen--${frame}`, { 'screen--mock': !src }, className]}>
   <div class="screen-body" style={`aspect-ratio: ${s.width} / ${s.height}`}>
     {src ? (
       <img
@@ -53,8 +37,7 @@ const sizes = sizesProp ?? (frame === 'phone' ? '(min-width: 1000px) 272px, 47vw
         alt={s.alt}
         width={s.width}
         height={s.height}
-        loading={eager || priority ? 'eager' : 'lazy'}
-        fetchpriority={priority ? 'high' : undefined}
+        loading="lazy"
         decoding="async"
       />
     ) : (
@@ -66,4 +49,5 @@ const sizes = sizesProp ?? (frame === 'phone' ? '(min-width: 1000px) 272px, 47vw
       </>
     )}
   </div>
+  {!src && <figcaption>Illustration with example data.</figcaption>}
 </figure>

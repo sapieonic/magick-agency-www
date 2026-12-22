@@ -24,24 +24,21 @@ const jsonLd = graph(
 ---
 
 <Base title={title} description={description} path="/use-cases" jsonLd={jsonLd}>
-  <div class="crumb-bar">
+  <div class="crumb-bar on-sun">
     <div class="container">
       <Breadcrumbs items={crumbs} />
     </div>
   </div>
-  <UseCases asPage label="Use cases">
-    Power dialer use cases. <span class="quiet">Where Magick Agency fits.</span>
-  </UseCases>
-  <Cta />
+  <UseCases asPage>Power dialer use cases, and where Magick Agency fits</UseCases>
+  <Cta band="on-lilac" />
 </Base>
 
 <style>
   .crumb-bar {
-    padding-top: 24px;
-    background: var(--bg-soft);
+    padding-top: 12px;
   }
 
   .crumb-bar + :global(.section) {
-    padding-top: clamp(40px, 6vw, 72px);
+    padding-top: clamp(32px, 4vw, 56px);
   }
 </style>

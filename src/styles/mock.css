@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/* Screenshot frames and the HTML mock-ups shown until real            */
+/* Screenshots and the HTML mock-ups shown until real                  */
 /* screenshots land. Mock-ups use the console's dark theme and size    */
 /* everything in em off the frame width (container query units), so    */
 /* they scale like an image.                                           */
@@ -10,66 +10,24 @@
   --mk-surface: #16161f;
   --mk-surface-2: #1c1c27;
   --mk-line: #262633;
+  --mk-white: #fff;
   --mk-text: #ecebf5;
   --mk-muted: #8d8ca3;
   --mk-accent: #7c5cfc;
+  --mk-button: #6a4de4;
+  --mk-accent-tint: rgba(124, 92, 252, 0.16);
   --mk-accent-2: #9b82ff;
   --mk-green: #34d399;
   --mk-amber: #fbbf24;
-  --mk-red: #e5484d;
-  --mk-sky: #38bdf8;
+  --mk-red: #cf3339;
 
-  position: relative;
   margin: 0;
-  overflow: hidden;
-  border: 1px solid rgba(17, 16, 24, 0.14);
-  background: var(--mk-bg);
-  box-shadow: var(--shadow-lg);
-}
-
-.screen--browser {
-  border-radius: 10px;
-}
-
-.screen-bar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 34px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--mk-line);
-  background: #14141c;
-}
-
-.screen-dots {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.screen-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #3a3a48;
-}
-
-.screen-url {
-  flex: 1;
-  max-width: 320px;
-  margin-inline: auto;
-  padding: 3px 12px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #1f1f2a;
-  color: var(--mk-muted);
-  font-size: 11.5px;
-  text-align: center;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .screen-body {
   overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--mk-bg);
   container-type: inline-size;
 }
 
@@ -80,32 +38,14 @@
   object-position: top center;
 }
 
-/* Bezel in px: a % padding is taken from the parent's width, not the phone's. */
-.screen--phone {
-  padding: 6px;
-  border: 0;
-  border-radius: 11% / 5%;
-  background: #1b1a24;
-  box-shadow:
-    inset 0 0 0 2px #34323f,
-    var(--shadow-lg);
-}
-
 .screen--phone .screen-body {
-  border-radius: 7.5% / 3.4%;
-  background: var(--mk-bg);
+  border-radius: clamp(18px, 2.4vw, 32px);
 }
 
-.screen-notch {
-  position: absolute;
-  top: 3.4%;
-  left: 50%;
-  z-index: 2;
-  width: 27%;
-  height: 3.2%;
-  border-radius: 999px;
-  background: #000;
-  transform: translateX(-50%);
+.screen figcaption {
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 16px;
 }
 
 /* ---------------- Mock-up base ---------------- */
@@ -113,7 +53,7 @@
   height: 100%;
   color: var(--mk-text);
   font-family: var(--font-sans);
-  font-size: clamp(6px, 1.18cqi, 13.5px);
+  font-size: 1.4cqi;
   line-height: 1.35;
   letter-spacing: 0;
   user-select: none;
@@ -177,8 +117,8 @@
 }
 
 .mk-nav.is-on {
-  background: rgba(124, 92, 252, 0.16);
-  color: #fff;
+  background: var(--mk-accent-tint);
+  color: var(--mk-white);
 }
 
 .mk-nav.is-on::before {
@@ -214,8 +154,8 @@
 .mk-btn {
   padding: 0.5em 1em;
   border-radius: 0.6em;
-  background: var(--mk-accent);
-  color: #fff;
+  background: var(--mk-button);
+  color: var(--mk-white);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -326,8 +266,8 @@
   width: 2em;
   height: 2em;
   border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6, #38bdf8);
-  color: #fff;
+  background: var(--mk-button);
+  color: var(--mk-white);
   font-size: 0.85em;
   font-weight: 700;
 }
@@ -359,8 +299,8 @@
   flex: 1;
   height: 100%;
   border-radius: 0.2em;
-  background: linear-gradient(180deg, var(--mk-accent-2), var(--mk-sky));
-  transform: scaleY(var(--h, 0.4));
+  background: var(--mk-accent-2);
+  transform: scaleY(calc(0.3 + 0.7 * var(--h, 0.4)));
   animation: mk-speak 1.5s ease-in-out infinite;
   animation-delay: calc(var(--i) * -0.11s);
 }
@@ -384,5 +324,29 @@
 @media (prefers-reduced-motion: reduce) {
   .mk-wave span {
     animation: none;
+  }
+}
+
+/* Phones: a console screen shrunk to 350px can't be read, so show its content alone, full size. */
+@media (max-width: 699px) {
+  .screen--mock .screen-body {
+    aspect-ratio: auto !important;
+  }
+
+  .screen--mock .mk {
+    font-size: 14px;
+  }
+
+  .mk-app,
+  .mk-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mk-side {
+    display: none;
+  }
+
+  .mk-main {
+    padding: 1.3em 1.1em;
   }
 }

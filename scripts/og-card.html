@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Source of public/brand/og-card.png: open at 1200 x 630 through a local server at the repo root and screenshot it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Magick Agency social card</title>
+    <link rel="stylesheet" href="../src/styles/global.css" />
+    <style>
+      @font-face {
+        font-family: 'Card';
+        font-weight: 400 800;
+        font-stretch: 88% 100%;
+        src: url('../src/assets/fonts/anek-latin.woff2');
+      }
+      @font-face {
+        font-family: 'Card';
+        font-weight: 400 800;
+        font-stretch: 88% 100%;
+        src: url('../src/assets/fonts/anek-devanagari-hello.woff2');
+        unicode-range: U+0900-097F;
+      }
+      @font-face {
+        font-family: 'Card';
+        font-weight: 400 800;
+        font-stretch: 88% 100%;
+        src: url('../src/assets/fonts/anek-bangla-hello.woff2');
+        unicode-range: U+0980-09FF;
+      }
+      @font-face {
+        font-family: 'Card';
+        font-weight: 400 800;
+        font-stretch: 88% 100%;
+        src: url('../src/assets/fonts/anek-telugu-hello.woff2');
+        unicode-range: U+0C00-0C7F;
+      }
+      :root {
+        --font-sans: 'Card', sans-serif;
+      }
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        width: 1200px;
+        height: 630px;
+        padding: 44px 60px 48px;
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 32px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+      header span {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--paper);
+      }
+      .words {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      footer {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+        align-items: end;
+      }
+      h1 {
+        font-size: 94px;
+      }
+      footer p {
+        font-size: 28px;
+        font-weight: 550;
+        line-height: 1.25;
+      }
+    </style>
+  </head>
+  <body class="on-sun">
+    <header>
+      <span><img src="../public/brand/logo-128.webp" width="36" height="41" alt="" /></span>
+      Magick Agency
+    </header>
+    <div class="words" aria-hidden="true">
+      <span lang="hi" style="font-size: 210px">हैलो</span>
+      <span lang="bn" style="font-size: 126px; color: var(--violet)">হ্যালো</span>
+      <span lang="te" style="font-size: 108px">హలో</span>
+    </div>
+    <footer>
+      <h1 class="display">Ready before<br />they say hello.</h1>
+      <p>The power dialer for call centres, BPOs and collection agencies</p>
+    </footer>
+  </body>
+</html>

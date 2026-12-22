@@ -5,7 +5,7 @@ import Shell from './Shell.astro'
 const bars = Array.from({ length: 34 }, (_, i) => i)
 const fields = [
   ['Loan account', 'HL-204918'],
-  ['EMI due', '₹14,250 · 5 Nov'],
+  ['EMI due', '₹14,250, 5 Nov'],
   ['Days past due', '8'],
   ['City', 'Pune'],
   ['Preferred language', 'Marathi'],
@@ -18,7 +18,7 @@ const dispositions = ['Promise to pay', 'Paid already', 'Call back', 'Wrong numb
   <div class="mk-head">
     <div>
       <div class="mk-title">My station</div>
-      <div class="mk-sub">EMI reminders · November</div>
+      <div class="mk-sub">EMI reminders, November</div>
     </div>
     <span class="mk-chip mk-chip--green">On a call · 02:41</span>
   </div>
@@ -28,12 +28,12 @@ const dispositions = ['Promise to pay', 'Paid already', 'Call back', 'Wrong numb
         <span class="mk-av st-av">SJ</span>
         <div>
           <div class="st-name">Sanjay Joshi</div>
-          <div class="mk-muted">+91 ••••• ••417 · 2nd attempt</div>
+          <div class="mk-muted">+91 ••••• ••417, 2nd attempt</div>
         </div>
       </div>
       <div class="mk-wave st-wave">
         {bars.map((i) => (
-          <span style={`--i:${i}`} />
+          <span style={`--i:${i};--h:${Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)).toFixed(2)}`} />
         ))}
       </div>
       <dl class="st-fields">
@@ -58,7 +58,7 @@ const dispositions = ['Promise to pay', 'Paid already', 'Call back', 'Wrong numb
         ))}
       </div>
       <h4 class="mk-gap">Callback</h4>
-      <div class="st-input">Mon, 18 Nov · 11:30</div>
+      <div class="st-input">Mon, 18 Nov, 11:30</div>
       <h4 class="mk-gap">Notes</h4>
       <div class="st-input st-notes">Will pay on salary day. Asked for a reminder call on Monday morning.</div>
       <div class="st-save">
@@ -134,7 +134,7 @@ const dispositions = ['Promise to pay', 'Paid already', 'Call back', 'Wrong numb
 
   .st-d.is-on {
     border-color: var(--mk-accent);
-    background: rgba(124, 92, 252, 0.16);
+    background: var(--mk-accent-tint);
   }
 
   .st-input {

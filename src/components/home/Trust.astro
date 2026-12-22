@@ -1,76 +1,125 @@
 ---
-import { INDUSTRIES } from '@/data/site'
+import { INDUSTRIES, LINKS, STATS } from '@/data/site'
 ---
 
 <section class="built" id="built-for" aria-labelledby="built-for-title">
-  <div class="container built-inner">
-    <h2 id="built-for-title" class="label">
-      Built for
-    </h2>
-    <ul>
-      {INDUSTRIES.map((i) => (
-        <li>
-          <span class="name">{i.name}</span>
-          <span class="detail">{i.detail}</span>
-        </li>
+  <div class="container">
+    <dl class="stats">
+      {STATS.map((s) => (
+        <div>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
+
+    <div class="who">
+      <h2 id="built-for-title" class="h2">
+        Built for teams that call all day
+      </h2>
+      <ul>
+        {INDUSTRIES.map((i) => (
+          <li>
+            <span class="name">{i.name}</span> <span class="detail">{i.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="signin">
+      Already using Magick Agency?{' '}
+      <a class="text-link" href={LINKS.app} data-app-link>
+        Sign in to the console
+      </a>
+    </p>
   </div>
 </section>
 
 <style>
   .built {
-    padding: 0 0 clamp(72px, 9vw, 112px);
+    padding-bottom: var(--section-y);
   }
 
-  .built-inner {
+  .stats {
     display: grid;
-    gap: 8px 48px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding-block: 32px;
+    border-block: 2px solid var(--line);
   }
 
-  .built h2 {
-    margin: 0;
-    padding-top: 22px;
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .stats dd {
+    font-size: clamp(30px, 3.6vw, 50px);
+    font-stretch: 88%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
+  }
+
+  .stats dt {
+    margin-top: 8px;
+    color: var(--text-2);
+  }
+
+  .who {
+    display: grid;
+    gap: 32px 64px;
+    margin-top: clamp(64px, 8vw, 112px);
+  }
+
+  .who h2 {
+    max-width: 11ch;
   }
 
   ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
+    gap: 0 32px;
     list-style: none;
   }
 
   li {
     display: grid;
-    gap: 2px;
-    padding: 18px 18px 20px;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    align-content: start;
+    padding: 16px 0 16px;
+    border-top: 2px solid var(--line);
   }
 
   .name {
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: var(--text-title);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
 
   .detail {
-    color: var(--muted);
-    font-size: 14px;
+    color: var(--text-2);
   }
 
-  @media (min-width: 800px) {
+  .signin {
+    margin-top: 32px;
+    color: var(--text-2);
+  }
+
+  @media (min-width: 560px) {
     ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 1100px) {
-    .built-inner {
-      grid-template-columns: 160px 1fr;
+  @media (min-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .who {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }
   }
 </style>

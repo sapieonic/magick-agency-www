@@ -1,7 +1,7 @@
 ---
 import Icon from '@/components/Icon.astro'
 import SectionHead from '@/components/SectionHead.astro'
-import { CONTACT, CONTACT_LINKS, homeIndex } from '@/data/site'
+import { CONTACT, CONTACT_LINKS } from '@/data/site'
 
 // Real targets for /#book-demo and /#talk-to-sales, so the links scroll here even without the
 // script. Each one preselects its interest (CONTACT_LINKS keys match the INTERESTS values).
@@ -16,24 +16,24 @@ const INTERESTS = [
 ]
 ---
 
-<section class="section section--soft" id="contact" aria-labelledby="contact-title">
+<section class="section on-sun" id="contact" aria-labelledby="contact-title">
   {DEEP_LINKS.map((l) => (
     <span id={l.id} class="anchor" data-interest={l.interest} aria-hidden="true" />
   ))}
   <div class="container contact-grid">
-    <div class="contact-copy" data-reveal>
-      <SectionHead id="contact-title" index={homeIndex('contact')} label="Book a demo" layout="stack" reveal={false}>
-        Tell us about your floor. <span class="quiet">We’ll show you the rest.</span>
+    <div class="contact-copy">
+      <SectionHead id="contact-title" layout="stack">
+        Tell us about your floor
         <Fragment slot="lead">
-          Tell us about your team and the calls you make. We will show you the dialer, the AI analysis, the reports and
-          the mobile app, then set up a workspace for you.
+          Book a demo with a few details about your team and the calls you make. We will show you the dialer, the AI
+          analysis, the reports and the mobile app, then set up a workspace for you.
         </Fragment>
       </SectionHead>
 
       <ul class="contact-list">
         <li>
           <div>
-            <h3 class="label-sm">Sales</h3>
+            <h3>Sales</h3>
             <a href={`mailto:${CONTACT.salesEmail}`} data-track-email="contact_section">
               {CONTACT.salesEmail}
             </a>
@@ -41,7 +41,7 @@ const INTERESTS = [
         </li>
         <li>
           <div>
-            <h3 class="label-sm">Everything else</h3>
+            <h3>Everything else</h3>
             <a href={`mailto:${CONTACT.infoEmail}`} data-track-email="contact_section">
               {CONTACT.infoEmail}
             </a>
@@ -63,9 +63,7 @@ const INTERESTS = [
     </div>
 
     <div
-      class="contact-panel card"
-      data-reveal
-      style="--delay:120ms"
+      class="contact-panel panel on-paper"
       data-contact
       data-sales={CONTACT.salesEmail}
       data-endpoint={CONTACT.formEndpoint}
@@ -171,12 +169,11 @@ const INTERESTS = [
         </div>
         <p class="form-alert" role="alert" data-form-error hidden></p>
         <button type="submit" class="btn btn-primary btn-block">
-          <Icon name="send" size={18} />
           Request a demo
         </button>
         <p class="fineprint">
           By submitting, you agree we may contact you about Magick Agency. See our <a href="/privacy">Privacy Policy</a>
-          .
+          {'.'}
         </p>
       </form>
       <div class="success" data-form-success hidden>
@@ -364,10 +361,6 @@ const INTERESTS = [
 </script>
 
 <style>
-  .section {
-    position: relative;
-  }
-
   .anchor {
     position: absolute;
     top: 0;
@@ -375,7 +368,7 @@ const INTERESTS = [
 
   .contact-grid {
     display: grid;
-    gap: 48px;
+    gap: 40px;
     align-items: start;
   }
 
@@ -385,17 +378,14 @@ const INTERESTS = [
 
   .contact-list {
     display: grid;
-    margin-top: 40px;
-    border-top: 1px solid var(--line);
+    margin-top: 36px;
     list-style: none;
   }
 
   .contact-list li {
-    display: flex;
-    align-items: center;
     min-width: 0;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 16px 0 12px;
+    border-top: 2px solid var(--line);
   }
 
   .contact-list li > div {
@@ -403,86 +393,95 @@ const INTERESTS = [
   }
 
   .contact-list h3 {
-    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 
   .contact-list a {
-    color: var(--ink);
-    font-size: clamp(16px, 4.6vw, 18px);
-    font-weight: 600;
+    display: inline-block;
+    max-width: 100%;
+    padding-block: 4px;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
     overflow-wrap: break-word;
   }
 
   .contact-list a:hover {
-    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   .promises {
     display: grid;
     gap: 8px;
-    margin-top: 32px;
+    margin-top: 20px;
     list-style: none;
-    color: var(--ink-2);
-    font-size: 15.5px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .promises li {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
   }
 
   .promises :global(svg) {
-    color: var(--green);
+    flex: none;
   }
 
   .contact-panel {
-    padding: clamp(22px, 4vw, 36px);
+    padding: clamp(24px, 3.4vw, 44px);
   }
 
   .form {
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
 
-  .form-head h3 {
-    font-size: 22px;
+  .form-head h3,
+  .success h3 {
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-stretch: 88%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   .form-head p {
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 15px;
+    margin-top: 8px;
+    color: var(--text-2);
   }
 
   .row-2 {
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
 
   .optional {
-    color: var(--muted);
-    font-weight: 400;
+    color: var(--text-2);
+    font-weight: 450;
   }
 
   .fineprint {
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
+    color: var(--text-2);
+    font-size: 16px;
   }
 
   .fineprint a {
-    color: var(--accent-ink);
+    color: var(--violet-ink);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .success {
     display: grid;
-    justify-items: center;
-    gap: 10px;
-    padding: 40px 12px;
-    text-align: center;
+    justify-items: start;
+    gap: 12px;
+    padding-block: 48px;
   }
 
   .success[hidden] {
@@ -495,36 +494,35 @@ const INTERESTS = [
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: #eefaf5;
-    color: var(--green);
+    background: var(--sun);
   }
 
-  .success h3 {
-    font-size: 22px;
-    outline: none;
+  .success h3:focus-visible {
+    outline-offset: 6px;
   }
 
   .success p {
-    max-width: 380px;
-    color: var(--muted);
+    max-width: 40ch;
+    color: var(--text-2);
   }
 
   .success .text-link {
+    min-height: 44px;
+    padding: 0;
     border: 0;
     background: none;
-    font: inherit;
     cursor: pointer;
   }
 
   @media (min-width: 560px) {
     .row-2 {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
   @media (min-width: 1000px) {
     .contact-grid {
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: 64px;
     }
   }

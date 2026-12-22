@@ -1,6 +1,8 @@
 ---
+import devanagariFont from '@/assets/fonts/anek-devanagari-hello.woff2?url'
 import Base from '@/layouts/Base.astro'
 import Hero from '@/components/home/Hero.astro'
+import OneCall from '@/components/home/OneCall.astro'
 import Trust from '@/components/home/Trust.astro'
 import Product from '@/components/home/Product.astro'
 import Features from '@/components/home/Features.astro'
@@ -12,7 +14,7 @@ import UseCases from '@/components/home/UseCases.astro'
 import Security from '@/components/home/Security.astro'
 import Contact from '@/components/home/Contact.astro'
 import Faq from '@/components/Faq.astro'
-import { FAQS, HOME_UPDATED, SITE, USE_CASES, absUrl, homeIndex } from '@/data/site'
+import { FAQS, HOME_UPDATED, SITE, USE_CASES, absUrl } from '@/data/site'
 import { faqPage, graph, organization, software, useCaseList, webPage, website } from '@/lib/schema'
 
 const jsonLd = graph(
@@ -26,7 +28,9 @@ const jsonLd = graph(
 ---
 
 <Base title={SITE.title} description={SITE.description} path="/" jsonLd={jsonLd}>
+  <link slot="head" rel="preload" href={devanagariFont} as="font" type="font/woff2" crossorigin />
   <Hero />
+  <OneCall />
   <Trust />
   <Product />
   <Features />
@@ -34,10 +38,8 @@ const jsonLd = graph(
   <MobileApp />
   <HowItWorks />
   <Compare />
-  <UseCases index={homeIndex('use-cases')} label="Use cases">
-    Made for the calls <span class="quiet">your floor makes every day.</span>
-  </UseCases>
+  <UseCases>Made for the calls your floor makes every day</UseCases>
   <Security />
-  <Faq faqs={FAQS} index={homeIndex('faq')} />
+  <Faq faqs={FAQS} />
   <Contact />
 </Base>

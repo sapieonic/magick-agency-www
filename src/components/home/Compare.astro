@@ -1,28 +1,28 @@
 ---
 import SectionHead from '@/components/SectionHead.astro'
-import { COMPARISON, homeIndex } from '@/data/site'
+import { COMPARISON } from '@/data/site'
 ---
 
 <section class="section" id="comparison" aria-labelledby="compare-title">
   <div class="container">
-    <SectionHead id="compare-title" index={homeIndex('comparison')} label="Why Magick Agency">
-      More than a dialer. <span class="quiet">Less than a project.</span>
+    <SectionHead id="compare-title">
+      More than a dialer, less than a project
       <Fragment slot="lead">
         How Magick Agency compares with dialling by hand and with a typical legacy dialer.
       </Fragment>
     </SectionHead>
 
-    <section class="table-wrap" data-reveal aria-label="Comparison table" tabindex="0">
+    <section class="table-wrap" aria-label="Comparison table" tabindex="0">
       <!-- Explicit roles keep table semantics when the phone layout restyles rows as cards -->
       <table role="table">
         <caption class="sr-only">Magick Agency compared with manual dialling and a typical legacy dialer</caption>
         <thead role="rowgroup">
           <tr role="row">
-            <th scope="col" role="columnheader" class="label-sm">
+            <th scope="col" role="columnheader">
               <span class="sr-only">Capability</span>
             </th>
             {COMPARISON.columns.map((c, i) => (
-              <th scope="col" role="columnheader" class:list={['label-sm', { us: i === 0 }]}>
+              <th scope="col" role="columnheader" class:list={{ us: i === 0 }}>
                 {c}
               </th>
             ))}
@@ -35,7 +35,7 @@ import { COMPARISON, homeIndex } from '@/data/site'
                 {feature}
               </th>
               {cells.map((cell, i) => (
-                <td role="cell" class:list={['label-sm', { us: i === 0 }]} data-label={COMPARISON.columns[i]}>
+                <td role="cell" class:list={{ us: i === 0 }} data-label={COMPARISON.columns[i]}>
                   {cell}
                 </td>
               ))}
@@ -50,61 +50,72 @@ import { COMPARISON, homeIndex } from '@/data/site'
 <style>
   .table-wrap {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   table {
     width: 100%;
     min-width: 680px;
-    border-collapse: collapse;
-    font-size: 15px;
+    border-collapse: separate;
+    border-spacing: 0;
+    line-height: 1.4;
   }
 
   th,
   td {
-    padding: 18px 20px 18px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 20px 24px 20px 0;
+    border-bottom: 2px solid var(--line);
     text-align: left;
     vertical-align: top;
   }
 
-  tbody tr:last-child th,
-  tbody tr:last-child td {
+  tbody tr:last-child > * {
     border-bottom: 0;
   }
 
   thead th {
-    padding-top: 0;
-    border-bottom-color: var(--ink);
-  }
-
-  thead th.us {
-    color: var(--accent-ink);
+    font-weight: 700;
   }
 
   tbody th {
-    color: var(--ink);
-    font-weight: 600;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
 
   td {
-    color: var(--muted);
+    color: var(--text-2);
+  }
+
+  .us {
+    width: 38%;
+    padding-inline: 24px;
+    border-bottom-color: var(--sun-deep);
+    background: var(--sun);
+    color: var(--ink);
   }
 
   td.us {
-    color: var(--ink);
-    font-weight: 500;
+    font-size: 20px;
+    font-weight: 600;
   }
 
-  td.us,
-  thead th.us {
-    padding-left: 20px;
-    border-left: 2px solid var(--accent);
-    background: var(--surface);
+  thead .us {
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 21px;
   }
 
-  /* Phones: one card per capability, every column visible without sideways scrolling */
+  tbody tr:last-child .us {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  th:not(.us) + td:not(.us),
+  .us + * {
+    padding-left: 24px;
+  }
+
+  /* Phones: one block per capability, every column visible without sideways scrolling */
   @media (max-width: 719px) {
     .table-wrap {
       overflow: visible;
@@ -132,14 +143,8 @@ import { COMPARISON, homeIndex } from '@/data/site'
     }
 
     tbody tr {
-      display: grid;
-      gap: 6px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    tbody tr:last-child {
-      border-bottom: 0;
+      padding: 24px 0 20px;
+      border-top: 2px solid var(--line);
     }
 
     th,
@@ -149,36 +154,31 @@ import { COMPARISON, homeIndex } from '@/data/site'
     }
 
     tbody th {
-      margin-bottom: 4px;
-      font-size: 17px;
+      margin-bottom: 12px;
+      font-size: 25px;
       white-space: normal;
     }
 
-    td {
-      padding: 2px 0;
-      font-size: 14.5px;
+    td,
+    .us + td {
+      display: grid;
+      grid-template-columns: 8.5em minmax(0, 1fr);
+      gap: 12px;
+      padding: 8px 16px;
     }
 
-    td.us {
-      margin-bottom: 4px;
-      padding: 8px 12px;
-      font-size: 15px;
+    tbody td.us,
+    tbody tr:last-child td.us {
+      width: auto;
+      margin-bottom: 8px;
+      padding: 12px 16px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 18px;
     }
 
     td::before {
       content: attr(data-label);
-      display: block;
-      margin-bottom: 1px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    td.us::before {
-      color: var(--accent-ink);
+      font-weight: 650;
     }
   }
 </style>
