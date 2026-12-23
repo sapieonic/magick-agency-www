@@ -32,8 +32,7 @@ Copy `.env.example` to `.env` for local overrides.
 | **All copy, facts, FAQs, use cases, screenshot slots** | `src/data/site.ts` — single source of truth                       |
 | Homepage sections, in page order                       | `src/components/home/*`, `src/pages/index.astro`                  |
 | Section heading, numbered steps                        | `src/components/SectionHead.astro`, `src/components/Steps.astro`  |
-| Screenshot (browser or phone shape)                    | `src/components/Screen.astro`                                     |
-| HTML mock-ups shown until real screenshots land        | `src/components/mock/*`, styles in `src/styles/mock.css`          |
+| Product screen: still or loop, browser or phone shape  | `src/components/Screen.astro`, styles in `src/styles/screen.css`  |
 | Use-case landing pages                                 | `src/pages/use-cases/[slug].astro` (one per entry in `USE_CASES`) |
 | Privacy / Terms text (drafts, review before launch)    | `src/content/legal/*.html`                                        |
 | Design tokens (colours, type, bands)                   | `src/styles/global.css`                                           |
@@ -65,28 +64,31 @@ agent sees as a call connects.
 - **For crawlers and AI agents.** The headline and what the product is come first in the HTML, before the picture. The
   hellos are `aria-hidden` with their own `lang`, and carry no facts. Keep it that way.
 
-## Product screenshots
+## Product screens
 
-Every screenshot on the site is a slot in `SCREENSHOTS` (`src/data/site.ts`). While a slot's `src` is `null`, the page
-shows an HTML mock-up of that screen. To use a real screenshot:
+Every product screen on the site is a slot in `SCREENSHOTS` (`src/data/site.ts`), served from `public/screens/`.
+The console loops were recorded from the app's own React pages with made-up data, so they show the real product.
+Use demo data only, never real customers or numbers.
 
-1. Put the image in `public/screens/` as WebP, under 200 KB (`npm run validate` checks), plus a half-width copy named
-   `<name>-<width/2>.webp` for small screens (e.g. `floor.webp` at 2000 px and `floor-1000.webp`).
-2. Set the slot's `src` (e.g. `'/screens/floor.webp'`), `width` and `height` to the image's own size. The frame takes
-   its shape from them.
+**A still** needs `<name>.webp` (under 200 KB) and a half-width copy named `<name>-<width/2>.webp`. Set the slot's
+`src`, `width` and `height` to the image's own size; the frame takes its shape from them.
 
-| Slot            | Screen                                                       | Frame   | Now        |
-| --------------- | ------------------------------------------------------------ | ------- | ---------- |
-| `overview`      | Campaign overview (second product tab)                       | Browser | Screenshot |
-| `analytics`     | Reports → Analytics, by campaign                             | Browser | Screenshot |
-| `station`       | Agent station on a call, with dispositions                   | Browser | Mock-up    |
-| `analysis`      | One call's AI analysis: summary, sentiment, quality, checks  | Browser | Mock-up    |
-| `reports`       | Reports page with email subscriptions                        | Browser | Mock-up    |
-| `mobileStation` | Mobile app, Station                                          | Phone   | Screenshot |
-| `mobileCalls`   | Mobile app, My calls (phone numbers masked to last 3 digits) | Phone   | Screenshot |
+**A loop** has `animated: true` and four files, at 1600 × 856:
 
-Match the existing shots where you can: browser screens at 2000 × 1070, phone screens at 720 × 1600. Use demo data,
-not real customer numbers.
+| File                    | What it is                                    | Limit  |
+| ----------------------- | --------------------------------------------- | ------ |
+| `<name>.webp`           | Animated WebP, looping, 6 to 11 seconds       | 600 KB |
+| `<name>-800.webp`       | The same at half width                        | 600 KB |
+| `<name>-still.webp`     | One clear frame, shown first and while paused | 200 KB |
+| `<name>-still-800.webp` | The same at half width                        | 200 KB |
+
+The page loads only the still. The loop is fetched once the screen is on view, and never plays by itself for
+visitors who prefer reduced motion or have data saver on. `npm run validate` checks the limits and that every file is there.
+
+Browsers keep `/screens/*` for 30 days, so once an image has been published, give its replacement a new name
+(`<name>-v2.webp`) instead of overwriting it.
+
+Keep features that customers can't use yet in the `COMING_NEXT` section, and move them out when they go live.
 
 ## Hosting
 

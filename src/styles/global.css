@@ -1,5 +1,5 @@
 /* Hallmark · v2.0.0 · custom: Before hello · redesign: full · genre: playful · surface: absolute · posture: full palette, marigold field, aubergine ink, violet signal · nav: brand bar in marigold · footer: aubergine index · signature: "hello" in six Indian languages around the customer's card */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, one page carries nine features, ten facts and ten answers that must stay readable to crawlers; long sets became ruled lists, never cards */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, one page carries a dozen features, a dozen facts and fifteen answers that must stay readable to crawlers; long sets became ruled lists, never cards */
 /* Hallmark · waive 7b · surface: absolute, white paper and white type between marigold and aubergine bands · a tinted white turns grey beside marigold */
 /* Hallmark · waive 24b · 3px top padding on the logo, nav links and buttons only · optical: Anek sits high in its line box */
 
@@ -325,6 +325,16 @@ textarea {
   .rule-list--3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* The list of points under a full-width screen, and the small print after it. */
+.after-screen {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.section-note {
+  color: var(--text-2);
+  font-size: 16px;
 }
 
 .panel {

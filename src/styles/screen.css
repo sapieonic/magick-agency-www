@@ -1,0 +1,68 @@
+/* ------------------------------------------------------------------ */
+/* Product screens: still screenshots and loops recorded in the app.   */
+/* ------------------------------------------------------------------ */
+.screen {
+  margin: 0;
+}
+
+.screen-body {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--lilac);
+  /* The app is light, so on a white band its edge needs a line. */
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.screen-body > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.screen--phone .screen-body {
+  border-radius: clamp(18px, 2.4vw, 32px);
+}
+
+.screen figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+.loop-btn {
+  min-height: 44px;
+  padding: 3px 12px 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.loop-btn:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Phones: a console screen shrunk to 350px can't be read, so it keeps a readable size and swipes sideways. */
+@media (max-width: 699px) {
+  .screen--browser .screen-body {
+    overflow-x: auto;
+    aspect-ratio: auto !important;
+  }
+
+  .screen--browser .screen-body > img {
+    width: 660px;
+    max-width: none;
+    height: auto;
+  }
+}

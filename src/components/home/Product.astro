@@ -1,16 +1,7 @@
 ---
 import SectionHead from '@/components/SectionHead.astro'
 import Screen from '@/components/Screen.astro'
-import StationMock from '@/components/mock/StationMock.astro'
-import ReportsMock from '@/components/mock/ReportsMock.astro'
 import { CONSOLE_SCREENS, KEY_FACTS, SITE } from '@/data/site'
-
-// Mock-ups for the screens that have no real screenshot yet (SCREENSHOTS[id].src is null).
-const MOCKS: Partial<Record<(typeof CONSOLE_SCREENS)[number]['id'], typeof StationMock>> = {
-  station: StationMock,
-  reports: ReportsMock,
-}
-const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
 ---
 
 <section class="section" id="product" aria-labelledby="product-title">
@@ -18,14 +9,14 @@ const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
     <SectionHead id="product-title">
       One console for the whole floor
       <Fragment slot="lead">
-        Agents take calls, supervisors run the floor and managers read the numbers. Same screen, same data, no exports
-        to stitch together.
+        Agents take calls, supervisors run the floor and managers read the numbers. One system, same data, no exports to
+        stitch together.
       </Fragment>
     </SectionHead>
 
     <div class="showcase" data-showcase>
       <div class="tabs" role="tablist" aria-label="Product screens">
-        {tabs.map((t, i) => (
+        {CONSOLE_SCREENS.map((t, i) => (
           <button
             type="button"
             role="tab"
@@ -40,7 +31,7 @@ const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
       </div>
 
       <div class="panels">
-        {tabs.map((t, i) => (
+        {CONSOLE_SCREENS.map((t, i) => (
           <div
             role="tabpanel"
             id={`shot-panel-${t.id}`}
@@ -48,7 +39,7 @@ const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
             class="panel"
             hidden={i !== 0}
           >
-            <Screen shot={t.id}>{t.Mock && <t.Mock />}</Screen>
+            <Screen shot={t.id} />
           </div>
         ))}
       </div>
@@ -107,6 +98,7 @@ const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
 <style>
   .showcase {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
@@ -157,12 +149,12 @@ const tabs = CONSOLE_SCREENS.map((t) => ({ ...t, Mock: MOCKS[t.id] }))
 
   @media (min-width: 1000px) {
     .tabs {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .tabs button {
-      padding: 20px 24px 24px;
+      padding: 20px 20px 24px;
     }
 
     .tab-text {

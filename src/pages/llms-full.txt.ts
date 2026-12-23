@@ -5,7 +5,9 @@
 import type { APIRoute } from 'astro'
 import {
   AI_ANALYSIS,
+  CAMPAIGN_SETUP,
   CALL_STAGES,
+  COMING_NEXT,
   COMPARISON,
   CONSOLE_SCREENS,
   CONTACT,
@@ -16,12 +18,14 @@ import {
   INDUSTRIES,
   KEY_FACTS,
   LINKS,
+  LIVE_FLOOR,
   MOBILE,
   ONE_CALL_TITLE,
   PARENT,
   SITE,
   STATS,
   STEPS,
+  TEAM,
   TRUST,
   USE_CASES,
   absUrl,
@@ -61,7 +65,7 @@ ${bullets(CALL_STAGES.map((c) => [c.title, c.detail]))}
 
 ## In numbers
 
-${STATS.map((s) => `- ${s.value}: ${s.label.toLowerCase()}`).join('\n')}
+${STATS.map((s) => `- ${s.value}: ${s.label[0].toLowerCase()}${s.label.slice(1)}`).join('\n')}
 
 ## The console
 
@@ -71,7 +75,37 @@ ${bullets(CONSOLE_SCREENS.map((t) => [t.label, t.text]))}
 
 ${FEATURES.map((f) => `### ${f.title}\n\n${f.description}`).join('\n\n')}
 
-## AI analysis of each call
+## Live floor, for supervisors
+
+${LIVE_FLOOR.lead}
+
+${bullets(LIVE_FLOOR.points.map((p) => [p.title, p.detail]))}
+
+${LIVE_FLOOR.note}
+
+## Team performance and agent comparison
+
+${TEAM.lead}
+
+${bullets(TEAM.points.map((p) => [p.title, p.detail]))}
+
+${TEAM.note}
+
+## Campaign setup
+
+${CAMPAIGN_SETUP.lead}
+
+${bullets(CAMPAIGN_SETUP.points.map((p) => [p.title, p.detail]))}
+
+## Coming next (not yet available)
+
+${COMING_NEXT.lead}
+
+${bullets(COMING_NEXT.items.map((n) => [n.title, n.detail]))}
+
+## AI analysis of recorded calls
+
+For every recorded conversation of 30 seconds or more.
 
 ${bullets(AI_ANALYSIS.map((a) => [a.title, a.detail]))}
 
