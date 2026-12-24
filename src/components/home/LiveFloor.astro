@@ -1,0 +1,26 @@
+---
+import SectionHead from '@/components/SectionHead.astro'
+import Screen from '@/components/Screen.astro'
+import { LIVE_FLOOR } from '@/data/site'
+---
+
+<section class="section on-sun" id="live-floor" aria-labelledby="floor-title">
+  <div class="container">
+    <SectionHead id="floor-title">
+      {LIVE_FLOOR.title}
+      <Fragment slot="lead">{LIVE_FLOOR.lead}</Fragment>
+    </SectionHead>
+
+    <Screen shot="liveFloor" />
+
+    <ul class="after-screen rule-list rule-list--3">
+      {LIVE_FLOOR.points.map((p) => (
+        <li>
+          <h3 class="title">{p.title}</h3>
+          <p>{p.detail}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="section-note">{LIVE_FLOOR.note}</p>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import SectionHead from '@/components/SectionHead.astro'
+import Screen from '@/components/Screen.astro'
+import { TEAM } from '@/data/site'
+---
+
+<section class="section on-lilac" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <SectionHead id="team-title">
+      {TEAM.title}
+      <Fragment slot="lead">{TEAM.lead}</Fragment>
+    </SectionHead>
+
+    <Screen shot="team" />
+
+    <ul class="after-screen rule-list rule-list--3">
+      {TEAM.points.map((p) => (
+        <li>
+          <h3 class="title">{p.title}</h3>
+          <p>{p.detail}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="section-note">{TEAM.note}</p>
+  </div>
+</section>

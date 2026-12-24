@@ -5,7 +5,7 @@
  *
  * Fails (exit 1) on anything that would hurt search, AI crawlers or load time:
  *   - SEO: title/description length, one <h1>, canonical, Open Graph, valid JSON-LD
- *   - Content: images without alt or dimensions, broken internal links and #anchors
+ *   - Content: images without alt, dimensions or a file, broken internal links and #anchors
  *   - Crawl files: sitemap URLs exist, every indexable page is in the sitemap,
  *     robots.txt points at the sitemap, llms.txt / llms-full.txt are present
  *   - Performance budgets (gzipped): HTML, CSS and initial JS per page, font preloads,
@@ -28,6 +28,8 @@ const BUDGET = {
   initialJsGzip: 25 * 1024,
   fontPreloads: 2,
   imageRaw: 200 * 1024,
+  /** Looping screens. They load only while on view, never on page load (see Screen.astro). */
+  loopRaw: 600 * 1024,
 }
 
 const errors = []
@@ -145,6 +147,12 @@ for (const [file, html] of pages) {
     if (!/\balt(=|[\s>/])/.test(img)) fail(page, `<img> without alt: ${src}`)
     if (!attr(img, 'width') || !attr(img, 'height')) fail(page, `<img> without width/height (layout shift): ${src}`)
   }
+  // Every image a page names, the loops Screen.astro fetches later included
+  for (const [tag] of html.matchAll(/<(?:img|source|figure)\b[^>]*>/g)) {
+    const srcset = (attr(tag, 'srcset') ?? '').split(',').map((c) => c.trim().split(/\s+/)[0])
+    for (const url of [attr(tag, 'src'), attr(tag, 'data-loop'), attr(tag, 'data-loop-half'), ...srcset])
+      if (url?.startsWith('/') && !resolvePath(url)) fail(page, `image file not in build: ${url}`)
+  }
 
   const ids = idsOf(html)
   for (const [, href] of html.matchAll(/\bhref="([^"]+)"/g)) {
@@ -195,7 +203,10 @@ for (const [file, html] of pages) {
 // ---- Images ------------------------------------------------------------------
 for (const f of files.filter((f) => /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(f))) {
   const size = fs.statSync(f).size
-  if (size > BUDGET.imageRaw) fail(rel(f), `image is ${kb(size)} (budget ${kb(BUDGET.imageRaw)})`)
+  const isLoop =
+    f.endsWith('.webp') && fs.existsSync(f.replace(/(-\d+)?\.webp$/, (_, half = '') => `-still${half}.webp`))
+  const budget = isLoop ? BUDGET.loopRaw : BUDGET.imageRaw
+  if (size > budget) fail(rel(f), `image is ${kb(size)} (budget ${kb(budget)})`)
 }
 
 // ---- Crawl files ---------------------------------------------------------------

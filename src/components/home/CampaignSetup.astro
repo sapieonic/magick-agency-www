@@ -1,0 +1,25 @@
+---
+import SectionHead from '@/components/SectionHead.astro'
+import Screen from '@/components/Screen.astro'
+import { CAMPAIGN_SETUP } from '@/data/site'
+---
+
+<section class="section" id="campaign-setup" aria-labelledby="setup-title">
+  <div class="container">
+    <SectionHead id="setup-title">
+      {CAMPAIGN_SETUP.title}
+      <Fragment slot="lead">{CAMPAIGN_SETUP.lead}</Fragment>
+    </SectionHead>
+
+    <Screen shot="campaignSetup" />
+
+    <ul class="after-screen rule-list rule-list--3">
+      {CAMPAIGN_SETUP.points.map((p) => (
+        <li>
+          <h3 class="title">{p.title}</h3>
+          <p>{p.detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

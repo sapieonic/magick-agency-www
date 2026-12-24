@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
 
 Sometimes written as ${SITE.alternateNames.join(', ')}; the correct name is ${SITE.name}.
 
-${SITE.name} is operated by ${SITE.legalName} (India). Call centres, BPOs, collection agencies and telesales teams use it to dial contact lists for their human agents, keep to calling hours and Do Not Call lists, analyse every call with AI, compare each agent with the rest of the floor, and send PDF and Excel reports by email. Agents work from a browser or from the Android and iOS app.
+${SITE.name} is operated by ${SITE.legalName} (India). Call centres, BPOs, collection agencies and telesales teams use it to dial contact lists for their human agents, keep to calling hours and Do Not Call lists, analyse recorded calls with AI, compare each agent with the rest of the floor, and send PDF and Excel reports by email. Agents work from a browser or from the Android and iOS app.
 
 Key facts:
 
@@ -39,7 +39,10 @@ ${bullets(TRUST.map((t) => [t.title, t.detail]))}
 ## Pages
 
 - [Home](${url('/')}): Overview — the console, features, AI insights, the mobile app, how it works, comparison, security and FAQ
-- [AI insights](${url('/#ai')}): What the AI analysis of each call contains, and how agent scorecards work
+- [Live floor](${url('/#live-floor')}): What supervisors see during a shift: help requests, live listening and what needs attention
+- [Team performance](${url('/#team')}): The whole team on one page, and agents compared side by side
+- [Campaign setup](${url('/#campaign-setup')}): Four-step setup, list checks and what agents are allowed to see
+- [AI insights](${url('/#ai')}): What the AI analysis of a recorded call contains, and how agent scorecards work
 - [Mobile app](${url('/#mobile')}): The Android and iOS app for agents
 - [FAQ](${url('/#faq')}): Answers about dialling, abandoned calls, AI, reports, inbound, DNC and data storage
 - [Use cases](${url('/use-cases')}): All use cases
@@ -66,7 +69,7 @@ ${PARENT.profiles.map((p) => `- ${p}`).join('\n')}
 ## Optional
 
 - [Privacy policy](${url('/privacy')}): How we handle your data
-- [Terms of service](${url('/terms')}): Accounts, acceptable use and liability
+- [Terms of service](${url('/terms')}): Accounts, responsible calling and your data
 `
   return textResponse(body)
 }

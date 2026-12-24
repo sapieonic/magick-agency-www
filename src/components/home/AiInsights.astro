@@ -2,7 +2,6 @@
 import SectionHead from '@/components/SectionHead.astro'
 import Icon from '@/components/Icon.astro'
 import Screen from '@/components/Screen.astro'
-import AnalysisMock from '@/components/mock/AnalysisMock.astro'
 import { AI_ANALYSIS, SCORECARD } from '@/data/site'
 
 /** Scale for the scorecard bars: a little room either side of the values. */
@@ -16,16 +15,14 @@ const range = (m: (typeof SCORECARD.metrics)[number]) => {
 <section class="section on-ink" id="ai" aria-labelledby="ai-title">
   <div class="container">
     <SectionHead id="ai-title">
-      Every call reviewed, not just the few QA can hear
+      AI reviews the calls your QA team can’t get to
       <Fragment slot="lead">
-        After each call, Magick Agency writes the transcript, scores the conversation and answers the questions your QA
-        team would ask. Supervisors read a summary instead of replaying a recording.
+        For every recorded conversation of 30 seconds or more, Magick Agency writes the transcript, scores the call and
+        answers the questions your QA team would ask. Supervisors read a summary instead of replaying a recording.
       </Fragment>
     </SectionHead>
 
-    <Screen shot="analysis">
-      <AnalysisMock />
-    </Screen>
+    <Screen shot="analysis" />
 
     <ul class="ai-list rule-list rule-list--3">
       {AI_ANALYSIS.map((a) => (
@@ -38,7 +35,7 @@ const range = (m: (typeof SCORECARD.metrics)[number]) => {
 
     <div class="score">
       <div class="score-copy">
-        <h3 class="score-title">Agent scorecards, measured against your own best people</h3>
+        <h3 class="score-title">Agent scorecards, measured against your own floor</h3>
         <p>
           Each agent’s connect rate, success rate, occupancy and handling time sit next to the floor’s 25th percentile,
           median and 75th percentile. You see who is ahead, who needs help and on which number, before the weekly

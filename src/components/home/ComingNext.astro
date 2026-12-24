@@ -1,0 +1,44 @@
+---
+import SectionHead from '@/components/SectionHead.astro'
+import Screen from '@/components/Screen.astro'
+import { COMING_NEXT } from '@/data/site'
+---
+
+<section class="section on-ink" id="coming-next" aria-labelledby="next-title">
+  <div class="container">
+    <SectionHead id="next-title">
+      {COMING_NEXT.title}
+      <Fragment slot="lead">{COMING_NEXT.lead}</Fragment>
+    </SectionHead>
+
+    <ul class="next">
+      {COMING_NEXT.items.map((n) => (
+        <li>
+          <h3 class="title">{n.title}</h3>
+          <p>{n.detail}</p>
+          <Screen shot={n.id} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(64px, 8vw, 112px);
+    list-style: none;
+  }
+
+  .next > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .next p {
+    max-width: 58ch;
+    margin: 8px 0 28px;
+    color: var(--text-2);
+  }
+</style>

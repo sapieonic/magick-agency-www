@@ -1,16 +1,16 @@
 ---
 /**
- * A product screenshot, on its own with rounded corners (no drawn browser or phone around it).
+ * A product screen, on its own with rounded corners (no drawn browser or phone around it). On phones a
+ * console screen keeps a readable size and swipes sideways.
  *
- * If SCREENSHOTS[shot].src is set, the real image is shown. Otherwise the slot (an HTML mock-up of
- * the same screen) is rendered with a caption saying so. The mock-up is hidden from assistive tech and
- * the screenshot's alt text is read out instead. The screen takes the slot's width/height ratio, so a
- * mock-up and the real screenshot that replaces it fill the same box (on phones a mock-up runs taller).
+ * A slot with `animated: true` is a short loop of the real app. The page ships its still frame; the script
+ * below swaps the loop in only while the screen is on view, and never by itself for visitors who prefer
+ * reduced motion or have data saver on. The button pauses or plays it either way.
  *
  * Callers size and place the frame through `class` with a :global() rule.
  */
-import '@/styles/mock.css'
-import { SCREENSHOTS, type ScreenshotKey } from '@/data/site'
+import '@/styles/screen.css'
+import { SCREENSHOTS, type Screenshot, type ScreenshotKey } from '@/data/site'
 
 interface Props {
   shot: ScreenshotKey
@@ -19,35 +19,114 @@ interface Props {
 }
 
 const { shot, frame = 'browser', class: className } = Astro.props
-const s = SCREENSHOTS[shot]
-const src: string | null = s.src
-// Each screenshot has a half-width copy next to it (see SCREENSHOTS in site.ts).
+const s: Screenshot = SCREENSHOTS[shot]
+// Each screenshot has a half-width copy next to it, and a loop has stills in both sizes (see SCREENSHOTS in site.ts).
 const half = s.width / 2
-const srcset = src ? `${src.replace(/\.webp$/, `-${half}.webp`)} ${half}w, ${src} ${s.width}w` : undefined
+const halfOf = (path: string) => path.replace(/\.webp$/, `-${half}.webp`)
+const loop = s.animated ? s.src : null
+const src = loop ? loop.replace(/\.webp$/, '-still.webp') : s.src
+const srcset = `${halfOf(src)} ${half}w, ${src} ${s.width}w`
 const sizes = frame === 'phone' ? '(min-width: 1000px) 272px, 47vw' : '(min-width: 1360px) 1280px, 100vw'
 ---
 
-<figure class:list={['screen', `screen--${frame}`, { 'screen--mock': !src }, className]}>
-  <div class="screen-body" style={`aspect-ratio: ${s.width} / ${s.height}`}>
-    {src ? (
-      <img
-        src={src}
-        srcset={srcset}
-        sizes={sizes}
-        alt={s.alt}
-        width={s.width}
-        height={s.height}
-        loading="lazy"
-        decoding="async"
-      />
-    ) : (
-      <>
-        <span class="sr-only">{s.alt}</span>
-        <div class="mk" aria-hidden="true">
-          <slot />
-        </div>
-      </>
-    )}
+<figure class:list={['screen', `screen--${frame}`, className]} data-loop={loop} data-loop-half={loop && halfOf(loop)}>
+  <div
+    class="screen-body"
+    data-name={`${s.name} screen, scrolls sideways`}
+    style={`aspect-ratio: ${s.width} / ${s.height}`}
+  >
+    <img
+      src={src}
+      srcset={srcset}
+      sizes={sizes}
+      alt={s.alt}
+      width={s.width}
+      height={s.height}
+      loading="lazy"
+      decoding="async"
+    />
   </div>
-  {!src && <figcaption>Illustration with example data.</figcaption>}
+  {loop && (
+    <figcaption>
+      <span>Recorded in the app with example data.</span>
+      <button type="button" class="loop-btn" hidden>
+        <span data-label>Pause</span> <span class="sr-only">{s.name} recording</span>
+      </button>
+    </figcaption>
+  )}
 </figure>
+
+<script>
+  /** Swap a still for its loop while it is on view, and back when it leaves or is paused. */
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const calm = reduced.matches || connection?.saveData === true
+
+  // Where a screen swipes sideways (phones), let the keyboard reach it and give it a name.
+  const swipe = new ResizeObserver((entries) => {
+    entries.forEach(({ target }) => {
+      const el = target as HTMLElement
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.tabIndex = 0
+        el.setAttribute('role', 'group')
+        el.setAttribute('aria-label', el.dataset.name ?? '')
+      } else {
+        for (const a of ['tabindex', 'role', 'aria-label']) el.removeAttribute(a)
+      }
+    })
+  })
+  document.querySelectorAll('.screen--browser .screen-body').forEach((el) => swipe.observe(el))
+
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((root) => {
+    const img = root.querySelector('img')
+    const btn = root.querySelector<HTMLButtonElement>('.loop-btn')
+    const label = btn?.querySelector('[data-label]')
+    if (!img || !btn || !label) return
+    const still = { src: img.getAttribute('src') ?? '', srcset: img.getAttribute('srcset') ?? '' }
+    let wanted = !calm
+    let onView = false
+
+    const update = () => {
+      label.textContent = wanted ? 'Pause' : 'Play'
+      if (!wanted || !onView) {
+        if (img.getAttribute('src') === still.src) return
+        img.srcset = still.srcset
+        img.src = still.src
+        return
+      }
+      const small = innerWidth < 700 || img.clientWidth * devicePixelRatio <= 1000
+      const url = (small ? root.dataset.loopHalf : root.dataset.loop) ?? ''
+      // Keep the still up until the loop has arrived.
+      const next = new Image()
+      next.onload = () => {
+        if (!wanted || !onView) return
+        img.removeAttribute('srcset')
+        img.src = url
+      }
+      // No loop after all: say so on the button, and let the visitor try again.
+      next.onerror = () => {
+        wanted = false
+        update()
+      }
+      next.src = url
+    }
+
+    btn.hidden = false
+    btn.addEventListener('click', () => {
+      wanted = !wanted
+      update()
+    })
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return
+      wanted = false
+      update()
+    })
+    new IntersectionObserver(
+      (entries) => {
+        onView = entries[entries.length - 1].isIntersecting
+        update()
+      },
+      { threshold: 0.25 },
+    ).observe(root)
+  })
+</script>
